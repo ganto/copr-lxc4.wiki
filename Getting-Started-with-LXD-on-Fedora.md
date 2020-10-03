@@ -13,11 +13,11 @@ Enable and start lxd:
 ```
 # systemctl enable lxd && systemctl start lxd
 ```
-To properly work with SELinux the default unix socket for LXD is redefined via `LXD_SOCKET` environment variable. It is automatically set when logging in therefore you have to re-login or source the profile before you can access lxd:
+To properly work with SELinux the default unix socket for LXD is automatically relocated on Fedora via `LXD_SOCKET` environment variable. This variable is automatically exported to a shell session when logging in therefore you have to re-login or source the profile before lxd can be accessed:
 ```
 # source /etc/profile 
 ```
-Run the daemon initialization:
+Run the daemon initialization (see [LXD: Initial Configuration](https://linuxcontainers.org/lxd/getting-started-cli/#initial-configuration) for more information):
 ```
 # lxd init
 ```
