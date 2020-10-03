@@ -39,4 +39,6 @@ _Hint: You don't need to install LXC to run LXD. LXD includes a separate command
 
 # Getting started
 
+* [Getting started with LXD on Fedora](Getting-Started-with-LXD-on-Fedora)
+
 For more details please check the official documentation that can be found in the `lxc-doc` and `lxd-doc` packages.
