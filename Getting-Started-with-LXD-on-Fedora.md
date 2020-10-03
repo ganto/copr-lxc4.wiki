@@ -1,10 +1,10 @@
 ## First time initialization
 
-Add management user account to `lxd` group:
+Add user account to `lxd` group. This user will then be able to create/start/stop LXD containers:
 ```
 # usermod -a -G lxd <user>
 ```
-Set sub{u,g}id range for containerized root user. For more information see `man (5) subuid`.
+Set sub{u,g}id range for mapping container users/groups to host UIDs/GIDs. For more information see [`man (5) subuid`](http://man7.org/linux/man-pages/man5/subuid.5.html).
 ```
 # echo "root:1000000:65536" >> /etc/subuid
 # echo "root:1000000:65536" >> /etc/subgid
@@ -13,7 +13,7 @@ Enable and start lxd:
 ```
 # systemctl enable lxd && systemctl start lxd
 ```
-To properly work with SELinux the default unix socket for LXD is automatically relocated on Fedora via `LXD_SOCKET` environment variable. This variable is automatically exported to a shell session when logging in therefore you have to re-login or source the profile before lxd can be accessed:
+To properly work with SELinux the default Unix socket for LXD is automatically relocated on Fedora via `LXD_SOCKET` environment variable. This variable is automatically exported to a shell session when logging in therefore you have to re-login or source the profile before lxd can be accessed:
 ```
 # source /etc/profile 
 ```
@@ -31,4 +31,47 @@ $ lxc image list images:
 Start your first container:
 ```
 $ lxc launch images:fedora/32
+```
+
+## Start your first virtual machine
+
+Ensure you have the necessary packages installed. See the [Installation Instructions](/ganto/copr-lxc4/wiki#LXD).
+
+First create a new profile for your virtual machine(s):
+```
+$ lxc profile create virtualmachine
+$ lxc profile edit virtualmachine
+```
+Now paste the profile definition. This will store the [cloud-init](https://cloud-init.io/) configuration. Import is that secure boot must be disabled because Fedora is missing the corresponding UEFI files. You can also add SSH public keys or many other cloud-init definitions:
+```yaml
+config:
+  security.secureboot: "false"
+  user.user-data: |
+    #cloud-config
+    ssh_pwauth: yes
+    users:
+    - name: vagrant
+      passwd: "$6$wBwgyPQYbcR2au8u$r/2VnQJGak0OSH794cO2Glcnowu6joy4XSAYMEEUnVfPRuMVbMl.a3R.qy0GldG9XxhI3jbOBDobhwZFXSvC21"
+      lock_passwd: false
+      shell: /bin/bash
+      sudo: ALL=(ALL) NOPASSWD:ALL
+description: LXD profile for virtual machines
+devices:
+  config:
+    source: cloud-init:config
+    type: disk
+  eth0:
+    nictype: bridged
+    parent: lxdbr0
+    type: nic
+  root:
+    path: /
+    pool: default
+    type: disk
+name: virtualmachine
+used_by: []
+```
+Launch the virtual machine by passing the new profile and the `--vm` flag:
+```
+$ lxc launch images:fedora/32 --profile virtualmachine --vm
 ```
