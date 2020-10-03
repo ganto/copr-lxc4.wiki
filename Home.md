@@ -35,8 +35,10 @@ Install the [LXD](https://linuxcontainers.org/lxd/) daemon and the `lxc` command
 ```
 # dnf install lxd
 ```
-
-_Hint: You don't need to install LXC to run LXD. LXD includes a separate command line client. Containers created via the traditional liblxc (and its clients) cannot be managed via LXD without conversion._
+If you want to run virtual machines with LXD additional packages are required:
+```
+# dnf install edk2-ovmf genisoimage qemu-img qemu-system-x86-core
+```
 
 
 # Getting started
