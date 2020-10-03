@@ -1,3 +1,5 @@
+# Installation Guide
+
 These instructions describe how the LXC/LXD packages built in the [ganto/lxc4](https://copr.fedorainfracloud.org/coprs/ganto/lxc4/) COPR project from the spec files hosted in this repository can be used to run LXC or LXD on a Fedora Linux host.
 
 > **IMPORTANT**
@@ -37,7 +39,7 @@ Install the [LXD](https://linuxcontainers.org/lxd/) daemon and the `lxc` command
 _Hint: You don't need to install LXC to run LXD. LXD includes a separate command line client. Containers created via the traditional liblxc (and its clients) cannot be managed via LXD without conversion._
 
 
-## Getting started
+# Getting started
 
 * [Getting started with LXD on Fedora](Getting-Started-with-LXD-on-Fedora)
 
