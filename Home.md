@@ -37,7 +37,7 @@ Install the [LXD](https://linuxcontainers.org/lxd/) daemon and the `lxc` command
 ```
 If you want to run virtual machines with LXD additional packages are required:
 ```
-# dnf install edk2-ovmf genisoimage qemu-img qemu-system-x86-core
+# dnf install lxd-agent edk2-ovmf genisoimage qemu-img qemu-system-x86-core
 ```
 
 
