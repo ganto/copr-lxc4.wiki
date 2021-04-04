@@ -40,6 +40,13 @@ If you want to run virtual machines with LXD additional packages are required:
 # dnf install lxd-agent edk2-ovmf genisoimage qemu-img qemu-system-x86-core
 ```
 
+> **IMPORTANT**
+>
+> If you installed the `lxd-agent` package on a VM that itself is managed through LXD then you need to re-enable the systemd service `lxd-agent.service` otherwise you won't be able to access the VM after a reboot via `lxc shell` anymore:
+> ```
+> systemctl enable lxd-agent.service
+> ```
+
 
 # Getting started
 
