@@ -60,4 +60,4 @@ On Fedora 34 the qemu packaging changed a bit therefore another set of packages 
 
 * [Getting started with LXD on Fedora](Getting-Started-with-LXD-on-Fedora)
 
-For more details please check the official documentation that can be found in the `lxc-doc` and `lxd-doc` packages.
+For more details please check the [official documentation](https://linuxcontainers.org/lxd/docs/master/) that can also be found in the `lxd-doc` RPM package.
