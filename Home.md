@@ -8,7 +8,7 @@ These instructions describe how the LXC/LXD packages built in the [ganto/lxc4](h
 
 ## Prerequisites
 
-Currently the packages are available for Fedora 31/32/33/Rawhide and the x86_64, aarch64 and i386 architecture.
+Currently the packages are available for Fedora 32/33/34/Rawhide and the x86_64, aarch64 and armhfp architecture.
 
 Enable the COPR repository:
 ```
@@ -43,7 +43,7 @@ If you want to run virtual machines with LXD additional packages are required:
 ```
 # dnf install lxd-agent edk2-ovmf genisoimage qemu-img qemu-system-x86-core
 ```
-On Fedora 34 the qemu packaging changed a bit therefore another set of packages are required:
+On Fedora 34 the qemu packaging changed a bit therefore another set of packages is required:
 ```
 # dnf install qemu-char-spice qemu-device-usb-redirect qemu-device-display-virtio-vga qemu-device-display-virtio-gpu
 ```
