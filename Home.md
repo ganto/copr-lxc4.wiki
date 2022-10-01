@@ -41,15 +41,7 @@ This is enough to run the traditional Linux containers. However LXD is also able
 
 If you want to run virtual machines with LXD additional packages are required:
 ```
-# dnf install lxd-agent edk2-ovmf genisoimage qemu-img qemu-system-x86-core
-```
-On **Fedora 33** additionally the following package is required:
-```
-# dnf install qemu-device-usb-redirect
-```
-On **Fedora 34** the QEMU spice packaging was changed a bit therefore another additional set of packages is required:
-```
-# dnf install qemu-char-spice qemu-device-usb-redirect qemu-device-display-virtio-vga qemu-device-display-virtio-gpu
+# dnf install lxd-agent edk2-ovmf genisoimage qemu-img qemu-system-x86-core qemu-char-spice qemu-device-usb-redirect qemu-device-display-virtio-vga qemu-device-display-virtio-gpu
 ```
 
 > **IMPORTANT**
