@@ -74,7 +74,7 @@ Launch the virtual machine by passing the new profile and the `--vm` flag:
 $ incus launch images:fedora/38/cloud --profile virtualmachine --vm
 ```
 
-## Manage unprivileged Incus users
+## Manage less privileged Incus users
 
 You can also have less privileged users which are restricted to manage container or VM instances in a user-specific [Incus project](https://linuxcontainers.org/incus/docs/main/explanation/projects/). Such users must be added to the `incus` group:
 ```
