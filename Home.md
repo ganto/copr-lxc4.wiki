@@ -65,6 +65,7 @@ If you want to run virtual machines with LXD additional packages are required:
 
 # Getting started
 
+* [Getting started with Incus on Fedora](Getting-Started-with-Incus-on-Fedora)
 * [Getting started with LXD on Fedora](Getting-Started-with-LXD-on-Fedora)
 
 For more details please check the upstream documentation:
