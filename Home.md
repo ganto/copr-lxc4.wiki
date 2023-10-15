@@ -29,9 +29,20 @@ If you already have LXC installed from the Fedora repository run:
 > 
 > This will replace the official lxc packages in case you had previously installed them from the Fedora repositories. However, the release numbers of the COPR packages are chosen in way, that the official lxc packages should replace the COPR packages again once the same (or newer) version is provided by Fedora.
 
+## Incus
+
+[Incus](https://linuxcontainers.org/incus) is a community fork of LXD that was created after LXD has been moved to the Canonical umbrella. Install it via:
+```
+# dnf install incus
+```
+
+> **NOTE**
+>
+> This is a first pre-release of Incus. It's not considered stable yet and some things might still be broken.
+
 ## LXD
 
-Install the [LXD](https://linuxcontainers.org/lxd/) daemon and the `lxc` command line client:
+Install the [LXD](https://ubuntu.com/lxd) daemon and the `lxc` command line client:
 ```
 # dnf install lxd
 ```
@@ -56,4 +67,6 @@ If you want to run virtual machines with LXD additional packages are required:
 
 * [Getting started with LXD on Fedora](Getting-Started-with-LXD-on-Fedora)
 
-For more details please check the [official documentation](https://linuxcontainers.org/lxd/docs/master/) that can also be found in the `lxd-doc` RPM package.
+For more details please check the upstream documentation:
+* [Incus Documentation](https://linuxcontainers.org/incus/docs/main/), can also be found in the `incus-doc` RPM package
+* [LXD Documentation](https://documentation.ubuntu.com/lxd/en/latest/), can also be found in the `lxd-doc` RPM package
