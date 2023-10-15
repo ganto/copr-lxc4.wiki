@@ -53,7 +53,7 @@ config:
       lock_passwd: false
       shell: /bin/bash
       sudo: ALL=(ALL) NOPASSWD:ALL
-description: LXD profile for virtual machines
+description: Incus profile for virtual machines
 devices:
   config:
     source: cloud-init:config
