@@ -30,7 +30,7 @@ $ lxc image list images:
 ```
 Start your first container:
 ```
-$ lxc launch images:fedora/33
+$ lxc launch images:fedora/38
 ```
 
 ## Start your first virtual machine
@@ -73,5 +73,5 @@ used_by: []
 ```
 Launch the virtual machine by passing the new profile and the `--vm` flag:
 ```
-$ lxc launch images:fedora/33/cloud --profile virtualmachine --vm
+$ lxc launch images:fedora/38/cloud --profile virtualmachine --vm
 ```
