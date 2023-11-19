@@ -90,3 +90,17 @@ Ensure the `incus-user` daemon is enabled and running:
 # systemctl enable --now incus-user
 ```
 Now the user can define its own profiles and instances and other users cannot interfere with it.
+
+## Serve documentation via Incus API
+
+It's possible to serve the Incus documentation available via `incus-doc` RPM via the Incus API:
+```
+# dnf install incus-doc
+```
+
+If not already done [enable network access to the Incus API](https://linuxcontainers.org/incus/docs/main/howto/server_expose/). E.g.:
+```
+# incus config set core.https_address :8443
+# systemctl restart incus
+```
+Eventually the documentation is exposed via `/documentation` endpoint (e.g. `https://localhost:8443/documentation`).
