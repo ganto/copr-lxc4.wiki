@@ -75,3 +75,25 @@ Launch the virtual machine by passing the new profile and the `--vm` flag:
 ```
 $ lxc launch images:fedora/38/cloud --profile virtualmachine --vm
 ```
+
+## Serve documentation via LXD API
+
+It's possible to serve the LXD documentation available via `lxd-doc` RPM via the LXD API:
+```
+# dnf install lxd-doc
+```
+
+If not already done [enable network access to the LXD API](https://documentation.ubuntu.com/lxd/en/latest/howto/server_expose/). E.g.:
+```
+# lxc config set core.https_address :8443
+# systemctl restart lxd
+```
+Eventually the documentation is exposed via `/documentation` endpoint (e.g. `https://localhost:8443/documentation`).
+
+## Enable LXD UI
+
+There is a project [lxd-ui](https://github.com/canonical/lxd-ui) that provides a web UI for LXD. It is also packaged as RPM and can be installed via:
+```
+# dnf install lxd-ui
+```
+The UI is also an extension to the LXD API therefore you must ensure to enable network access to LXD (see above). Afterwards the UI is exposed via `/ui` endpoint (e.g. `https://localhost:8443/ui`). UI access must always be authenticated so you must generate a client certificate which is explained in the upstream documentation about [how to access the LXD web UI](https://documentation.ubuntu.com/lxd/en/latest/howto/access_ui/).
