@@ -40,6 +40,15 @@ If you already have LXC installed from the Fedora repository run:
 >
 > This is a first pre-release of Incus. It's not considered stable yet and some things might still be broken.
 
+If you don't want to install all the dependencies for virtual machine support disable the weak dependencies:
+```
+# dnf --setopt=install_weak_deps=False install incus
+```
+If you later want to install support for virtual machines run:
+```
+# dnf install incus-agent
+```
+
 ## LXD
 
 Install the [LXD](https://ubuntu.com/lxd) daemon and the `lxc` command line client:
