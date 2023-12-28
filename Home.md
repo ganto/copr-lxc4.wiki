@@ -8,7 +8,7 @@ These instructions describe how the LXC/LXD packages built in the [ganto/lxc4](h
 
 ## Prerequisites
 
-Currently the packages are available for Fedora 32/33/34/Rawhide and the x86_64, aarch64 and armhfp architecture.
+Currently the packages are available for the supported Fedora releases as well as Rawhide and the x86_64, aarch64, ppc64le and s390x architectures.
 
 Enable the COPR repository:
 ```
