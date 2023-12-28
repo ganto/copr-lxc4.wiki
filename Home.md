@@ -12,18 +12,18 @@ Currently the packages are available for Fedora 32/33/34/Rawhide and the x86_64,
 
 Enable the COPR repository:
 ```
-# dnf copr enable ganto/lxc4
+dnf copr enable ganto/lxc4
 ```
 
 ## LXC
 
 Install [LXC](https://linuxcontainers.org/lxc) including liblxc and the `lxc-*` command line utilities:
 ```
-# dnf install lxc
+dnf install lxc
 ```
 If you already have LXC installed from the Fedora repository run:
 ```
-# dnf update lxc
+dnf update lxc
 ```
 > **IMPORTANT**
 > 
@@ -33,27 +33,36 @@ If you already have LXC installed from the Fedora repository run:
 
 [Incus](https://linuxcontainers.org/incus) is a community fork of LXD that was created after LXD has been moved to the Canonical umbrella. Install it via:
 ```
-# dnf install incus
+dnf install incus
 ```
 
 > **NOTE**
 >
 > This is a first pre-release of Incus. It's not considered stable yet and some things might still be broken.
 
-If you don't want to install all the dependencies for virtual machine support disable the weak dependencies:
+### Container Support
+
+In case you only want to run containers and don't need all the dependencies for virtual machine support simply disable the weak dependencies:
 ```
-# dnf --setopt=install_weak_deps=False install incus
+dnf --setopt=install_weak_deps=False install incus
 ```
-If you later want to install support for virtual machines run:
+
+### Virtual Machine Support
+
+If you want to install support for virtual machines later run:
 ```
-# dnf install incus-agent
+dnf install incus-agent
+```
+In case you have disabled the weak dependencies in your `dnf.conf` you still need the following dependencies:
+```
+dnf install edk2-ovmf genisoimage qemu-char-spice qemu-device-display-virtio-vga qemu-device-display-virtio-gpu qemu-device-usb-redirect qemu-img qemu-kvm-core
 ```
 
 ## LXD
 
 Install the [LXD](https://ubuntu.com/lxd) daemon and the `lxc` command line client:
 ```
-# dnf install lxd
+dnf install lxd
 ```
 This is enough to run the traditional Linux containers. However LXD is also able to manage virtual machines (as an alternative to libvirt). For this additional packages are needed (see below).
 
@@ -61,16 +70,8 @@ This is enough to run the traditional Linux containers. However LXD is also able
 
 If you want to run virtual machines with LXD additional packages are required:
 ```
-# dnf install lxd-agent edk2-ovmf genisoimage qemu-img qemu-system-x86-core qemu-char-spice qemu-device-usb-redirect qemu-device-display-virtio-vga qemu-device-display-virtio-gpu
+dnf install lxd-agent edk2-ovmf genisoimage qemu-char-spice qemu-device-display-virtio-vga qemu-device-display-virtio-gpu qemu-device-usb-redirect qemu-img qemu-kvm-core
 ```
-
-> **IMPORTANT**
->
-> If you installed the `lxd-agent` package on a VM that itself is managed through LXD then you need to re-enable the systemd service `lxd-agent.service` otherwise you won't be able to access the VM after a reboot via `lxc shell` anymore:
-> ```
-> systemctl enable lxd-agent.service
-> ```
-
 
 # Getting started
 
