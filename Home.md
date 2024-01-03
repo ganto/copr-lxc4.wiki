@@ -64,13 +64,23 @@ Install the [LXD](https://ubuntu.com/lxd) daemon and the `lxc` command line clie
 ```
 dnf install lxd
 ```
-This is enough to run the traditional Linux containers. However LXD is also able to manage virtual machines (as an alternative to libvirt). For this additional packages are needed (see below).
+
+### Container Support
+
+In case you only want to run containers and don't need all the dependencies for virtual machine support simply disable the weak dependencies:
+```
+dnf --setopt=install_weak_deps=False install lxd
+```
 
 ### Virtual Machine Support
 
 If you want to run virtual machines with LXD additional packages are required:
 ```
-dnf install lxd-agent edk2-ovmf genisoimage qemu-char-spice qemu-device-display-virtio-vga qemu-device-display-virtio-gpu qemu-device-usb-redirect qemu-img qemu-kvm-core
+dnf install lxd-agent
+```
+In case you have disabled the weak dependencies in your `dnf.conf` you still need the following dependencies:
+```
+dnf install edk2-ovmf genisoimage qemu-char-spice qemu-device-display-virtio-vga qemu-device-display-virtio-gpu qemu-device-usb-redirect qemu-img qemu-kvm-core
 ```
 
 # Getting started
