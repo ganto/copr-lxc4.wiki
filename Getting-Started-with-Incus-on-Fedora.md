@@ -1,5 +1,4 @@
 ## First time initialization
-Incus doesn't properly work with SELinux yet. Ensure SELinux is [set to `Permissive` mode](https://docs.fedoraproject.org/en-US/quick-docs/selinux-changing-states-and-modes/)
 
 Add user account to `incus-admin` group. This user will have administration permissions in Incus:
 ```
