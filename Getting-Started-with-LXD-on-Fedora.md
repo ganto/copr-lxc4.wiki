@@ -13,7 +13,7 @@ Enable and start lxd:
 ```
 # systemctl enable lxd && systemctl start lxd
 ```
-Run the daemon initialization (see [LXD: Initial Configuration](https://linuxcontainers.org/lxd/getting-started-cli/#initial-configuration) for more information):
+Run the daemon initialization (see [How to initialize LXD](https://documentation.ubuntu.com/lxd/en/latest/howto/initialize/) for more information):
 ```
 # lxd init
 ```
