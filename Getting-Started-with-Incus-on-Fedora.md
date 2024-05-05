@@ -27,7 +27,7 @@ $ incus image list images:
 ```
 Start your first container:
 ```
-$ incus launch images:fedora/38
+$ incus launch images:fedora/39
 ```
 
 ## Start your first virtual machine
@@ -70,7 +70,7 @@ used_by: []
 ```
 Launch the virtual machine by passing the new profile and the `--vm` flag:
 ```
-$ incus launch images:fedora/38/cloud --profile virtualmachine --vm
+$ incus launch images:fedora/39/cloud --profile virtualmachine --vm
 ```
 
 ## Manage less privileged Incus users
