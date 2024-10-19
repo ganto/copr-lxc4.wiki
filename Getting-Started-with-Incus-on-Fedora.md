@@ -18,6 +18,11 @@ Run the daemon initialization (see [Incus: Initial Configuration](https://linuxc
 ```
 # incus admin init
 ```
+If the host runs firewalld the Incus bridge (defaults to `incusbr0`) must be added to the trusted zone otherwise the containers won't be able to communicate:
+```
+# firewall-cmd --zone=trusted --change-interface=incusbr0 --permanent
+# firewall-cmd --reload
+```
 
 ## Start your first container
 
