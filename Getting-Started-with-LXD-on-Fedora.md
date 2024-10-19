@@ -17,6 +17,11 @@ Run the daemon initialization (see [How to initialize LXD](https://documentation
 ```
 # lxd init
 ```
+If the host runs firewalld the Incus bridge (defaults to `incusbr0`) must be added to the trusted zone otherwise the containers won't be able to communicate:
+```
+# firewall-cmd --zone=trusted --change-interface=lxdbr0 --permanent
+# firewall-cmd --reload
+```
 
 ## Start your first container
 
