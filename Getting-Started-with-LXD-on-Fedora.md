@@ -25,13 +25,9 @@ If the host runs firewalld the Incus bridge (defaults to `incusbr0`) must be add
 
 ## Start your first container
 
-List available default images:
-```
-$ lxc image list images:
-```
 Start your first container:
 ```
-$ lxc launch images:fedora/38
+$ lxc launch ubuntu:22.04
 ```
 
 ## Start your first virtual machine
@@ -74,7 +70,7 @@ used_by: []
 ```
 Launch the virtual machine by passing the new profile and the `--vm` flag:
 ```
-$ lxc launch images:fedora/38/cloud --profile virtualmachine --vm
+$ lxc launch ubuntu:22.04 --vm --profile virtualmachine
 ```
 
 ## Serve documentation via LXD API
